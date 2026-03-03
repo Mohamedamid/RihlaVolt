@@ -46,6 +46,40 @@ services:
       - rihlavolt-net
     restart: unless-stopped
 
+  user-service:
+    build: ./services/user-service
+    container_name: volt-user-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      user-service-db:
+        condition: service_started
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
+  user-service-db:
+    image: postgres:15
+    container_name: volt-user-service-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: user_service_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - user-service-data:/var/lib/postgresql/data
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
   postgres:
     image: postgres:15
     container_name: volt-postgres
@@ -66,3 +100,4 @@ networks:
 
 volumes:
   postgres-data:
+  user-service-data:
