@@ -135,6 +135,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="UserServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="user-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.rihlavolt.userservice.UserServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -152,7 +159,7 @@
       <option name="presentableId" value="Default" />
       <updated>1772446857816</updated>
       <workItem from="1772446859562" duration="227000" />
-      <workItem from="1772447497763" duration="15334000" />
+      <workItem from="1772447497763" duration="15859000" />
     </task>
     <servers />
   </component>
