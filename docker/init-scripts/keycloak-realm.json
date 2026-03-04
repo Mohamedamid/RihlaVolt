@@ -1,0 +1,128 @@
+{
+  "realm": "rihlavolt",
+  "enabled": true,
+  "displayName": "RihlaVolt Realm",
+  "roles": {
+    "realm": [
+      { "name": "ADMIN" },
+      { "name": "DRIVER" },
+      { "name": "PASSENGER" }
+    ]
+  },
+
+  "requiredCredentials": ["password"],
+
+  "requiredActions": [
+    { "alias": "CONFIGURE_TOTP",    "name": "Configure OTP",       "providerId": "CONFIGURE_TOTP",    "enabled": true,  "defaultAction": false, "priority": 10, "config": {} },
+    { "alias": "TERMS_AND_CONDITIONS","name": "Terms and Conditions","providerId": "TERMS_AND_CONDITIONS","enabled": false,"defaultAction": false, "priority": 20, "config": {} },
+    { "alias": "UPDATE_PASSWORD",   "name": "Update Password",     "providerId": "UPDATE_PASSWORD",   "enabled": true,  "defaultAction": false, "priority": 30, "config": {} },
+    { "alias": "UPDATE_PROFILE",    "name": "Update Profile",      "providerId": "UPDATE_PROFILE",    "enabled": true,  "defaultAction": false, "priority": 40, "config": {} },
+    { "alias": "VERIFY_EMAIL",      "name": "Verify Email",        "providerId": "VERIFY_EMAIL",      "enabled": true,  "defaultAction": false, "priority": 50, "config": {} },
+    { "alias": "VERIFY_PROFILE",    "name": "Verify Profile",      "providerId": "VERIFY_PROFILE",    "enabled": false, "defaultAction": false, "priority": 90, "config": {} }
+  ],
+
+  "groups": [
+    { "name": "admins", "realmRoles": ["ADMIN"] },
+    { "name": "drivers", "realmRoles": ["DRIVER"] },
+    { "name": "passengers", "realmRoles": ["PASSENGER"] }
+  ],
+
+  "clients": [
+    {
+      "clientId": "gateway-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],      "webOrigins": ["*"]
+    },
+    {
+      "clientId": "auth-service-admin",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "secret": "auth-service-secret",
+      "authorizationServicesEnabled": false
+    },
+    {
+      "clientId": "user-service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true
+    },
+    {
+      "clientId": "ride-service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true
+    },
+    {
+      "clientId": "booking-service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {      "username": "service-account-auth-service-admin",
+      "enabled": true,
+      "serviceAccountClientId": "auth-service-admin",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users",
+          "view-realm",
+          "query-groups",
+          "query-clients"
+        ]
+      }
+    },{
+      "username": "adminuser",
+      "enabled": true,
+      "email": "adminuser@rihlavolt.com",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        { "type": "password", "value": "admin123", "temporary": false }
+      ],
+      "realmRoles": ["ADMIN"],
+      "groups": ["admins"]
+    },    {
+      "username": "driver1",
+      "enabled": true,
+      "email": "driver1@rihlavolt.com",
+      "emailVerified": true,
+      "firstName": "Driver",
+      "lastName": "One",
+      "credentials": [
+        { "type": "password", "value": "driver123", "temporary": false }
+      ],
+      "realmRoles": ["DRIVER"],
+      "groups": ["drivers"]
+    },    {
+      "username": "passenger1",
+      "enabled": true,
+      "email": "passenger1@rihlavolt.com",
+      "emailVerified": true,
+      "firstName": "Passenger",
+      "lastName": "One",
+      "credentials": [
+        { "type": "password", "value": "pass123", "temporary": false }
+      ],
+      "realmRoles": ["PASSENGER"],
+      "groups": ["passengers"]
+    }
+  ]
+}
