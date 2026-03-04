@@ -489,4 +489,4 @@ http://keycloak:8080/realms/rihlavolt/protocol/openid-connect/certs
 
 ---
 
-_Last Updated: March 4, 2026_
+_Last Updated: March 4, 2026_anouar
