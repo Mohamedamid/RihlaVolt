@@ -4,6 +4,7 @@ import com.rihlavolt.authservice.dto.LoginRequest;
 import com.rihlavolt.authservice.dto.RegisterRequest;
 import com.rihlavolt.authservice.dto.RegisterResponse;
 import com.rihlavolt.authservice.dto.TokenResponse;
+import com.rihlavolt.authservice.dto.UpdateUserRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -162,8 +163,80 @@ public class AuthService {
                                 Mono.error(new ResponseStatusException(r.statusCode(),
                                         "Failed to assign role: " + body))))
                 .toBodilessEntity()
+                .block();        log.info("Role {} assigned to user {}", roleName, userId);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // UPDATE USER
+    // ─────────────────────────────────────────────────────────────────────────
+
+    public void updateUser(String userId, UpdateUserRequest request) {
+        log.info("Updating user: {}", userId);
+        String adminToken = getAdminToken();
+
+        // Build a partial representation — only include non-null fields
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (request.getEmail()     != null) body.put("email",     request.getEmail());
+        if (request.getFirstName() != null) body.put("firstName", request.getFirstName());
+        if (request.getLastName()  != null) body.put("lastName",  request.getLastName());
+        if (request.getPassword()  != null) {
+            body.put("credentials", List.of(Map.of(
+                    "type",      "password",
+                    "value",     request.getPassword(),
+                    "temporary", false
+            )));
+        }
+
+        webClient.put()
+                .uri("/admin/realms/{realm}/users/{userId}", realm, userId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(body)
+                .retrieve()
+                .onStatus(status -> status.value() == 404, r ->
+                        Mono.error(new ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND, "User not found: " + userId)))
+                .onStatus(HttpStatusCode::isError, r ->
+                        r.bodyToMono(String.class).flatMap(b -> {
+                            log.error("Failed to update user {}: {}", userId, b);
+                            return Mono.error(new ResponseStatusException(r.statusCode(),
+                                    "Failed to update user: " + b));
+                        }))
+                .toBodilessEntity()
                 .block();
 
-        log.info("Role {} assigned to user {}", roleName, userId);
+        // Update role if requested
+        if (request.getRole() != null) {
+            assignRole(adminToken, userId, request.getRole());
+        }
+
+        log.info("User {} updated successfully", userId);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // DELETE USER
+    // ─────────────────────────────────────────────────────────────────────────
+
+    public void deleteUser(String userId) {
+        log.info("Deleting user: {}", userId);
+        String adminToken = getAdminToken();
+
+        webClient.delete()
+                .uri("/admin/realms/{realm}/users/{userId}", realm, userId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+                .retrieve()
+                .onStatus(status -> status.value() == 404, r ->
+                        Mono.error(new ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND, "User not found: " + userId)))
+                .onStatus(HttpStatusCode::isError, r ->
+                        r.bodyToMono(String.class).flatMap(b -> {
+                            log.error("Failed to delete user {}: {}", userId, b);
+                            return Mono.error(new ResponseStatusException(r.statusCode(),
+                                    "Failed to delete user: " + b));
+                        }))
+                .toBodilessEntity()
+                .block();
+
+        log.info("User {} deleted successfully", userId);
     }
 }

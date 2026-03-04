@@ -16,6 +16,7 @@
 7. [API Endpoints](#api-endpoints)
 8. [Run the Project](#run-the-project)
 9. [JWT Authentication Flow](#jwt-authentication-flow)
+10. [Update & Delete User API](#update--delete-user-api)
 
 ---
 
@@ -486,6 +487,218 @@ Gateway validates token using:
 ```
 http://keycloak:8080/realms/rihlavolt/protocol/openid-connect/certs
 ```
+
+---
+
+# ✏️ Update & Delete User API
+
+## What was added
+
+Two new endpoints were added **only** to the auth-service — no other files were modified.
+
+| File | Change |
+|---|---|
+| `services/auth-service/.../service/AuthService.java` | Added `updateUser()` and `deleteUser()` methods |
+| `services/auth-service/.../controller/AuthController.java` | Added `PUT /api/auth/users/{userId}` and `DELETE /api/auth/users/{userId}` endpoints |
+
+---
+
+## New Methods in `AuthService.java`
+
+### `updateUser(String userId, UpdateUserRequest request)`
+
+1. Gets an admin token via `client_credentials`
+2. Builds a **partial** user representation — only non-null fields are sent
+3. Sends `PUT /admin/realms/{realm}/users/{userId}` to Keycloak
+4. If `role` is provided, calls the existing `assignRole()` helper
+
+### `deleteUser(String userId)`
+
+1. Gets an admin token via `client_credentials`
+2. Sends `DELETE /admin/realms/{realm}/users/{userId}` to Keycloak
+
+---
+
+## New Endpoints in `AuthController.java`
+
+### Update User
+
+```
+PUT http://localhost:8080/api/auth/users/{userId}
+```
+
+**Request Body** (all fields optional):
+
+```json
+{
+  "firstName": "NewFirstName",
+  "lastName": "NewLastName",
+  "email": "newemail@example.com",
+  "password": "newpassword123",
+  "role": "DRIVER"
+}
+```
+
+**Responses:**
+
+| Status | Meaning |
+|---|---|
+| `204 No Content` | ✅ User updated successfully |
+| `404 Not Found` | ❌ userId does not exist in Keycloak |
+| `400 Bad Request` | ❌ Validation error (e.g. password < 6 chars) |
+
+---
+
+### Delete User
+
+```
+DELETE http://localhost:8080/api/auth/users/{userId}
+```
+
+**No request body.**
+
+**Responses:**
+
+| Status | Meaning |
+|---|---|
+| `204 No Content` | ✅ User deleted successfully |
+| `404 Not Found` | ❌ userId does not exist in Keycloak |
+
+---
+
+## How to Get the User ID
+
+### 🥇 Method 1 — From Register Response (Easiest)
+
+Call `POST /api/auth/register` — the response already contains the `userId`:
+
+```json
+{
+  "message": "User registered successfully",
+  "userId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+}
+```
+
+---
+
+### 🥈 Method 2 — From Keycloak Admin Console (UI)
+
+1. Open `http://localhost:8083`
+2. Login with `admin` / `admin`
+3. Select realm **`rihlavolt`**
+4. Go to **Users** → click on any user
+5. Copy the ID from the URL:
+
+```
+http://localhost:8083/.../users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+---
+
+### 🥉 Method 3 — From Keycloak Admin REST API
+
+**Step 1 — Get Admin Token**
+
+```
+POST http://localhost:8083/realms/rihlavolt/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+```
+
+| Key | Value |
+|---|---|
+| `grant_type` | `client_credentials` |
+| `client_id` | `auth-service-admin` |
+| `client_secret` | `auth-service-secret` |
+
+**Step 2 — Search by username**
+
+```
+GET http://localhost:8083/admin/realms/rihlavolt/users?username=testuser
+Authorization: Bearer <access_token>
+```
+
+Response:
+
+```json
+[
+  {
+    "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "username": "testuser",
+    "email": "test@test.com"
+  }
+]
+```
+
+---
+
+## How to Test in Postman
+
+### Step 1 — Register a user and copy the userId
+
+```
+POST http://localhost:8080/api/auth/register
+```
+
+```json
+{
+  "username": "testuser",
+  "email": "test@test.com",
+  "firstName": "Test",
+  "lastName": "User",
+  "password": "password123",
+  "role": "PASSENGER"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "User registered successfully",
+  "userId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+}
+```
+
+> Copy the `userId` value.
+
+---
+
+### Step 2 — Update the user
+
+```
+PUT http://localhost:8080/api/auth/users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+Content-Type: application/json
+```
+
+```json
+{
+  "firstName": "Updated",
+  "role": "DRIVER"
+}
+```
+
+Expected: `204 No Content`
+
+---
+
+### Step 3 — Delete the user
+
+```
+DELETE http://localhost:8080/api/auth/users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+Expected: `204 No Content`
+
+---
+
+### Postman Auto-save userId (Tests tab on Register request)
+
+```javascript
+const res = pm.response.json();
+pm.collectionVariables.set("userId", res.userId);
+```
+
+Then use `{{userId}}` in the URL of Update and Delete requests.
 
 ---
 
