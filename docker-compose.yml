@@ -1,19 +1,19 @@
 services:
   config-server:
-   build: ./infrastructure/config-server
-   container_name: volt-config-server
-   ports:
-    - "8888:8888"
-   volumes:
-    - ./infrastructure/config-repo:/app/config-repo:ro
-   networks:
-    - rihlavolt-net
-   restart: unless-stopped
-   healthcheck:
-     test: ["CMD", "curl", "-fsS", "http://localhost:8888/actuator/health"]
-     interval: 10s
-     timeout: 5s
-     retries: 30
+    build: ./infrastructure/config-server
+    container_name: volt-config-server
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./infrastructure/config-repo:/app/config-repo:ro
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8888/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
 
   eureka-server:
     build: ./infrastructure/eureka-server
@@ -27,7 +27,7 @@ services:
       - rihlavolt-net
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8761/actuator/health"]
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8761/actuator/health" ]
       interval: 10s
       timeout: 5s
       retries: 30
@@ -95,8 +95,135 @@ services:
       - rihlavolt-net
     restart: unless-stopped
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: keycloak
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8083:8080"
+    volumes:
+      - ./docker/init-scripts:/opt/keycloak/data/import
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e \"GET /realms/rihlavolt HTTP/1.1\r
+
+            host: localhost\r
+
+            Connection: close\r
+
+            \r
+
+            \" >&3 && cat <&3 | grep -q '200 OK'"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: volt-auth-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8081/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: volt-zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus
+    container_name: volt-prometheus
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    container_name: volt-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - rihlavolt-net
+
+  kafka:
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - rihlavolt-net
+
+  ride-service:
+    build: ./services/ride-service
+    container_name: volt-ride-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      postgres:
+        condition: service_started
+    networks:
+      - rihlavolt-net
+    restart: unless-stopped
+
 networks:
   rihlavolt-net:
+
 
 volumes:
   postgres-data:
