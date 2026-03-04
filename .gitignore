@@ -97,10 +97,13 @@ desktop.ini
 # Temporary files
 *.tmp
 *.temp
-*~
-.swp
-.swo
 
 # Miscellaneous
 .gitkeep
 !.gitkeep
+
+
+
+# Service specific targets
+/services/ride-service/target/
+
