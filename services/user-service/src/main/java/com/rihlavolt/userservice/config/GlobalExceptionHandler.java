@@ -1,5 +1,6 @@
 package com.rihlavolt.userservice.config;
 
+import com.rihlavolt.userservice.exception.AuthServiceIntegrationException;
 import com.rihlavolt.userservice.exception.ErrorResponse;
 import com.rihlavolt.userservice.exception.UserAlreadyExistsException;
 import com.rihlavolt.userservice.exception.UserNotFoundException;
@@ -51,6 +52,24 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
     }
+
+        @ExceptionHandler(AuthServiceIntegrationException.class)
+        public ResponseEntity<ErrorResponse> handleAuthServiceIntegrationException(
+                        AuthServiceIntegrationException ex,
+                        WebRequest request) {
+
+                log.error("AuthServiceIntegrationException: {}", ex.getMessage());
+
+                ErrorResponse errorResponse = ErrorResponse.builder()
+                                .status(HttpStatus.BAD_GATEWAY.value())
+                                .message("Failed to register user in Keycloak")
+                                .error(ex.getMessage())
+                                .timestamp(LocalDateTime.now())
+                                .path(request.getDescription(false).replace("uri=", ""))
+                                .build();
+
+                return new ResponseEntity<>(errorResponse, HttpStatus.BAD_GATEWAY);
+        }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGlobalException(

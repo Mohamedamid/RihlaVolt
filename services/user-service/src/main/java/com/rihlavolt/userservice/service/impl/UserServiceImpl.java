@@ -1,5 +1,6 @@
 package com.rihlavolt.userservice.service.impl;
 
+import com.rihlavolt.userservice.client.AuthServiceClient;
 import com.rihlavolt.userservice.dto.CreateUserRequest;
 import com.rihlavolt.userservice.dto.UpdateUserRequest;
 import com.rihlavolt.userservice.dto.UserDTO;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final AuthServiceClient authServiceClient;
 
     @Override
     public UserDTO createUser(CreateUserRequest request) {
@@ -37,14 +39,17 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistsException("Email already exists: " + request.getEmail());
         }
 
+        String keycloakUserId = authServiceClient.registerUserInKeycloak(request);
+
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
-                .role(request.getRole())
+            .role(request.getRole() != null ? request.getRole() : UserRole.PASSENGER)
+            .keycloakId(keycloakUserId)
                 .active(true)
-                .emailVerified(false)
+            .emailVerified(true)
                 .build();
 
         User savedUser = userRepository.save(user);
