@@ -119,6 +119,16 @@ public class UserServiceImpl implements UserService {
         }
 
         User updatedUser = userRepository.save(user);
+
+        if (user.getKeycloakId() != null && !user.getKeycloakId().isBlank()) {
+            try {
+                authServiceClient.updateUserInKeycloak(user.getKeycloakId(), request, user.getRole());
+                log.info("User updated in Keycloak with keycloakId: {}", user.getKeycloakId());
+            } catch (Exception ex) {
+                log.error("Failed to update user in Keycloak: {}", ex.getMessage());
+            }
+        }
+
         log.info("User updated successfully with id: {}", id);
 
         return mapToDTO(updatedUser);
@@ -129,8 +139,16 @@ public class UserServiceImpl implements UserService {
     public void deleteUser(String id) {
         log.info("Deleting user with id: {}", id);
 
-        if (!userRepository.existsById(id)) {
-            throw new UserNotFoundException("User not found with id: " + id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
+
+        if (user.getKeycloakId() != null && !user.getKeycloakId().isBlank()) {
+            try {
+                authServiceClient.deleteUserInKeycloak(user.getKeycloakId());
+                log.info("User deleted from Keycloak with keycloakId: {}", user.getKeycloakId());
+            } catch (Exception ex) {
+                log.error("Failed to delete user from Keycloak: {}", ex.getMessage());
+            }
         }
 
         userRepository.deleteById(id);
