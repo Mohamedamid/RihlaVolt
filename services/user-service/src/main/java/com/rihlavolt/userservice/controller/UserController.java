@@ -3,6 +3,7 @@ package com.rihlavolt.userservice.controller;
 import com.rihlavolt.userservice.dto.CreateUserRequest;
 import com.rihlavolt.userservice.dto.UpdateUserRequest;
 import com.rihlavolt.userservice.dto.UserDTO;
+import com.rihlavolt.userservice.enums.ReliabilityScore;
 import com.rihlavolt.userservice.enums.UserRole;
 import com.rihlavolt.userservice.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -70,6 +71,15 @@ public class UserController {
             @RequestBody UpdateUserRequest request) {
         log.info("PUT /api/users/{} - Updating user", id);
         UserDTO user = userService.updateUser(id, request);
+        return ResponseEntity.ok(user);
+    }
+
+    @PatchMapping("/{id}/reliability-score/{score}")
+    public ResponseEntity<UserDTO> updateReliabilityScore(
+            @PathVariable String id,
+            @PathVariable ReliabilityScore score) {
+        log.info("PATCH /api/users/{}/reliability-score/{} - Updating reliability score", id, score);
+        UserDTO user = userService.updateReliabilityScore(id, score);
         return ResponseEntity.ok(user);
     }
 

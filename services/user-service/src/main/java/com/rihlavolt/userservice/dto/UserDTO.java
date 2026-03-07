@@ -1,6 +1,7 @@
 package com.rihlavolt.userservice.dto;
 
 import com.rihlavolt.userservice.enums.UserRole;
+import com.rihlavolt.userservice.enums.ReliabilityScore;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,6 +26,7 @@ public class UserDTO {
     private String lastName;
 
     private UserRole role;
+    private ReliabilityScore reliabilityScore;
     private String keycloakId;
     private boolean active;
 

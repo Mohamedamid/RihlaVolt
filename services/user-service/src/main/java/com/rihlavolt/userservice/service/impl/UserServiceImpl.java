@@ -7,6 +7,7 @@ import com.rihlavolt.userservice.dto.UserDTO;
 import com.rihlavolt.userservice.exception.UserAlreadyExistsException;
 import com.rihlavolt.userservice.exception.UserNotFoundException;
 import com.rihlavolt.userservice.model.User;
+import com.rihlavolt.userservice.enums.ReliabilityScore;
 import com.rihlavolt.userservice.enums.UserRole;
 import com.rihlavolt.userservice.repository.UserRepository;
 import com.rihlavolt.userservice.service.UserService;
@@ -193,6 +194,20 @@ public class UserServiceImpl implements UserService {
         return mapToDTO(updatedUser);
     }
 
+    @Override
+    public UserDTO updateReliabilityScore(String id, ReliabilityScore reliabilityScore) {
+        log.info("Updating reliability score for user id: {} to {}", id, reliabilityScore);
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
+
+        user.setReliabilityScore(reliabilityScore);
+        User updatedUser = userRepository.save(user);
+
+        log.info("Reliability score updated successfully for user id: {}", id);
+        return mapToDTO(updatedUser);
+    }
+
     /**
      * Crée/met à jour un utilisateur depuis Keycloak
      * Appelé après création/mise à jour dans Keycloak
@@ -229,6 +244,7 @@ public class UserServiceImpl implements UserService {
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .role(user.getRole())
+            .reliabilityScore(user.getReliabilityScore())
                 .keycloakId(user.getKeycloakId())
                 .active(user.isActive())
                 .emailVerified(user.isEmailVerified())

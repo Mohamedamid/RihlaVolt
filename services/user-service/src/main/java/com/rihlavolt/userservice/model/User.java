@@ -1,6 +1,7 @@
 package com.rihlavolt.userservice.model;
 
 import com.rihlavolt.userservice.enums.UserRole;
+import com.rihlavolt.userservice.enums.ReliabilityScore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -35,6 +36,11 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private ReliabilityScore reliabilityScore = ReliabilityScore.MEDIUM;
 
     @Column(nullable = true)
     private String keycloakId;
