@@ -2,6 +2,8 @@ package com.rihlavolt.userservice.config;
 
 import com.rihlavolt.userservice.exception.AuthServiceIntegrationException;
 import com.rihlavolt.userservice.exception.ErrorResponse;
+import com.rihlavolt.userservice.exception.ResourceAlreadyExistsException;
+import com.rihlavolt.userservice.exception.ResourceNotFoundException;
 import com.rihlavolt.userservice.exception.UserAlreadyExistsException;
 import com.rihlavolt.userservice.exception.UserNotFoundException;
 import lombok.extern.slf4j.Slf4j;
@@ -46,6 +48,42 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT.value())
                 .message(ex.getMessage())
                 .error("User already exists")
+                .timestamp(LocalDateTime.now())
+                .path(request.getDescription(false).replace("uri=", ""))
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(
+            ResourceNotFoundException ex,
+            WebRequest request) {
+
+        log.error("ResourceNotFoundException: {}", ex.getMessage());
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .message(ex.getMessage())
+                .error("Resource not found")
+                .timestamp(LocalDateTime.now())
+                .path(request.getDescription(false).replace("uri=", ""))
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ResourceAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleResourceAlreadyExistsException(
+            ResourceAlreadyExistsException ex,
+            WebRequest request) {
+
+        log.error("ResourceAlreadyExistsException: {}", ex.getMessage());
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .message(ex.getMessage())
+                .error("Resource already exists")
                 .timestamp(LocalDateTime.now())
                 .path(request.getDescription(false).replace("uri=", ""))
                 .build();
