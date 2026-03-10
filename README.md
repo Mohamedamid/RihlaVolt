@@ -1,210 +1,119 @@
-# RihlaVolt - Microservices Architecture
+# RihlaVolt - Electric Carpooling Microservices Platform
 
-## Overview
+![RihlaVolt Architecture](https://img.shields.io/badge/Architecture-Microservices-blue)
+![Java Version](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.2-brightgreen)
+![Docker](https://img.shields.io/badge/Docker-Ready-blue)
 
-RihlaVolt is a ride-sharing platform built with a microservices architecture using Spring Boot, Spring Cloud, and Keycloak for authentication. The project demonstrates a modern cloud-native application with service discovery, configuration management, API gateway, and monitoring.
+## 📌 Overview
 
-## 🚀 Quick Start
+**RihlaVolt** is a modern carpooling platform dedicated exclusively to electric vehicles. Built on a scalable Microservices Architecture using Java 17, Spring Boot, Spring Cloud, and Docker. It features a complete ecosystem with Service Discovery, API Gateway routing, centralized Configuration Management, Distributed Tracing, and robust OAuth2/OIDC Security via Keycloak.
 
-### Prerequisites
+---
 
-- **Docker** and **Docker Compose** installed
-- **Java 17** (for local development)
-- **Maven** (for local development)
-
-### 1. Start All Services
-
-```bash
-# Start all services in detached mode
-docker-compose up -d --build
-```
-
-### 2. Wait for Services to Initialize
-
-Services will start in the following order:
-
-1. **Config Server** (8888)
-2. **Eureka Server** (8761)
-3. **Keycloak** (8083) - *May take 30-60 seconds to initialize*
-4. **Auth Service** (8081)
-5. **Ride Service** (8082)
-6. **Booking Service** (8084)
-
-### 3. Verify Services are Running
-
-```bash
-# Check all services
-docker-compose ps
-
-# Check logs for errors
-docker-compose logs
-```
-
-## 🛠️ Services Overview
+## 🏗️ Architecture & Services
 
 | Service | Port | Description |
 |---------|------|-------------|
-| **Config Server** | 8888 | Centralized configuration management |
-| **Eureka Server** | 8761 | Service discovery and registry |
-| **API Gateway** | 8080 | Entry point for all client requests |
-| **Keycloak** | 8083 | Authentication and authorization |
-| **Auth Service** | 8081 | User authentication and token validation |
-| **Ride Service** | 8082 | Ride management and search |
-| **Booking Service** | 8084 | Booking management |
-| **Postgres** | 5433 | Database |
-| **Zipkin** | 9411 | Distributed tracing |
-| **Prometheus** | 9090 | Metrics collection |
-| **Grafana** | 3000 | Monitoring and visualization |
+| **Config Server** | `8888` | Centralized Configuration Management for all microservices |
+| **Eureka Server** | `8761` | Service Discovery and Registry |
+| **API Gateway** | `8080` | Single entry point for all client requests & routing |
+| **Keycloak** | `8083` | Identity and Access Management (OAuth2, JWT) |
+| **Auth Service** | `8081` | Authentication logic and internal Keycloak integration |
+| **User Service** | `8086` | Manages Users profiles, Reliability scores, and Vehicles |
+| **Ride Service** | `8082` | Manages Routes, Electric Vehicle rides, and Search |
+| **Booking Service** | `8084` | Manages Ride Bookings and passenger assignments |
+| **PostgreSQL** | `5433` | Primary Database for Core Services |
+| **User PostgreSQL**| `5434` | Dedicated DB for the User Service |
+| **Zipkin** | `9411` | Distributed Tracing UI |
+| **Prometheus** | `9090` | Metrics Collection |
+| **Grafana** | `3000` | System Monitoring and Visualization |
 
-## 🔑 Authentication
+---
 
-### Keycloak Setup
+## 🚀 Quick Start (Docker)
 
-Keycloak is pre-configured with the following:
+### Prerequisites
+- **Docker** and **Docker Compose** installed
+- **Java 17 JRE/JDK** (required to compile before building images)
+- **Maven**
 
+### 1. Build the Services (Important)
+Because some Dockerfiles use pre-built JARs, you must compile them locally first:
+```bash
+# In the root RihlaVolt directory, run Maven builds for the services:
+mvn clean package -DskipTests -f services/auth-service/pom.xml
+mvn clean package -DskipTests -f services/user-service/pom.xml
+mvn clean package -DskipTests -f services/ride-service/pom.xml
+mvn clean package -DskipTests -f services/booking-service/pom.xml
+mvn clean package -DskipTests -f infrastructure/config-server/pom.xml
+mvn clean package -DskipTests -f infrastructure/eureka-server/pom.xml
+mvn clean package -DskipTests -f infrastructure/gateway/pom.xml
+```
+
+### 2. Start the Stack
+```bash
+docker-compose up -d --build
+```
+*Note: Keycloak may take up to 60 seconds to fully initialize and import the `rihlavolt` realm.*
+
+### 3. Verify Health
+```bash
+docker-compose ps
+docker-compose logs -f
+```
+
+---
+
+## 🔑 Authentication (Keycloak)
+Security is fully managed by Keycloak. Endpoints require a legitimate `Bearer Token`.
 - **Realm**: `rihlavolt`
-- **Admin User**: `admin` / `admin`
-- **Client**: `rihlavolt-client`
-- **Roles**: `driver`, `passenger`
+- **Client**: `gateway-client` (Public mapping)
+- **Roles generated**: `DRIVER`, `PASSENGER`
 
-### Obtaining Access Token
+### Test Users
+Keycloak is pre-loaded with these test credentials:
+- Driver: `driver2` / `password`
+- Passenger: `passenger2` / `password`
 
-```bash
-# Get access token from Keycloak
-curl -X POST http://localhost:8083/realms/rihlavolt/protocol/openid-connect/token \
-  -d "client_id=rihlavolt-client" \
-  -d "client_secret=your-client-secret" \
-  -d "grant_type=password" \
-  -d "username=testuser" \
-  -d "password=testpassword"
-```
+---
 
-### Securing API Requests
+## 🧪 Testing the APIs (Postman Collection)
 
-Include the access token in the `Authorization` header:
+A highly comprehensive **Postman Collection** is provided to make testing the APIs plug-and-play. It automatically retrieves and stores OAuth tokens.
 
-```bash
-curl -X GET http://localhost:8080/api/rides \
-  -H "Authorization: Bearer <access_token>"
-```
+1. **Import the Collection**: In Postman, click `Import` -> Select the file `postman/RihlaVolt_Complete_API_Tests.postman_collection.json` located in the root of this project.
+2. **Authenticate**: Open the imported collection, go to the folder `0. Authentication (Keycloak)`, and run the request **Get Access Token (Driver)**.
+3. *(Magic)*: Postman will automatically save the `access_token` to the collection variables.
+4. **Test Everything**: You can now freely test User creations, Vehicle registrations, Ride publications, and Bookings without manually copying JWT tokens!
 
-## 🧪 Testing with Postman
-
-### 1. Get Access Token
-
-- **Method**: `POST`
-- **URL**: `http://localhost:8083/realms/rihlavolt/protocol/openid-connect/token`
-- **Body** (x-www-form-urlencoded):
-  ```
-  client_id=rihlavolt-client
-  client_secret=your-client-secret
-  grant_type=password
-  username=testuser
-  password=testpassword
-  ```
-
-### 2. Create a Ride (Driver)
-
-- **Method**: `POST`
-- **URL**: `http://localhost:8080/api/rides`
-- **Headers**:
-  ```
-  Authorization: Bearer <access_token>
-  Content-Type: application/json
-  ```
-- **Body**:
-  ```json
-  {
-    "departureCity": "Casablanca",
-    "arrivalCity": "Marrakech",
-    "departureTime": "2024-12-01T10:00:00",
-    "availableSeats": 3,
-    "pricePerSeat": 150.0,
-    "driverId": 1
-  }
-  ```
-
-### 3. Search Available Rides
-
-- **Method**: `GET`
-- **URL**: `http://localhost:8080/api/rides/search?departureCity=Casablanca&arrivalCity=Marrakech&date=2024-12-01T10:00:00&seats=2`
-- **Headers**:
-  ```
-  Authorization: Bearer <access_token>
-  ```
-
-## 📊 Monitoring
-
-### Grafana Dashboard
-
-Access Grafana at `http://localhost:3000` (admin/admin)
-
-### Prometheus Metrics
-
-Access Prometheus at `http://localhost:9090`
-
-### Zipkin Tracing
-
-Access Zipkin at `http://localhost:9411`
+---
 
 ## 📂 Project Structure
 
-```
-services/
-├── auth-service/        # Authentication service
-├── booking-service/     # Booking management
-├── ride-service/        # Ride management
-└── ...
-```
-
-## ⚙️ Configuration
-
-Configuration is managed centrally in the **Config Server**:
-
-- **Config Repo**: `./infrastructure/config-repo`
-- **Application Properties**: `application.properties` for each service
-- **Profiles**: `dev`, `prod`, etc.
-
-## 🔧 Building and Running Locally
-
-### Build Services
-
-```bash
-# Build all services
-mvn clean install
-
-# Or build individual service
-mvn clean install -pl services/ride-service -am
+```text
+├── infrastructure/
+│   ├── config-repo/         # Centralized properties files (*.properties)
+│   ├── config-server/       # Spring Cloud Config Server (Port 8888)
+│   ├── eureka-server/       # Netflix Eureka Service Discovery (Port 8761)
+│   └── gateway/             # Spring Cloud Gateway (Port 8080)
+├── services/
+│   ├── auth-service/        # (Port 8081)
+│   ├── booking-service/     # (Port 8084)
+│   ├── ride-service/        # (Port 8082)
+│   └── user-service/        # (Port 8086)
+├── docker/
+│   ├── init-scripts/        # Keycloak realm exported JSON
+│   └── prometheus/          # Monitoring scraping config
+├── postman/
+│   └── RihlaVolt_Complete_API_Tests.postman_collection.json # 🚀 The Main Testing Suite
+└── docker-compose.yml       # Orchestrates the entire architecture
 ```
 
-### Run Locally
+---
 
-```bash
-# Run auth service
-cd services/auth-service
-mvn spring-boot:run
-
-# Run ride service
-cd services/ride-service
-mvn spring-boot:run
-```
-
-## 📚 Documentation
-
-- [Postman Test Guide](postman_test_guide.md)
-- [API Documentation](API_DOCUMENTATION.md)
-
-## 🤝 Contributing
-
-1. Create a feature branch
-2. Make your changes
-3. Test thoroughly
-4. Submit a pull request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Support
-
-For issues or questions, please open an issue in the repository.
+## 📊 Observability
+- **Zipkin Tracing UI**: Available at `http://localhost:9411` (Track requests bouncing through API Gateway -> Microservices)
+- **Eureka Dashboard**: Available at `http://localhost:8761` (Verify services are registered safely)
+- **Grafana Monitoring**: Available at `http://localhost:3000` (Login: `admin` / `admin`)
+- **Prometheus UI**: Available at `http://localhost:9090`
