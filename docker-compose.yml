@@ -50,7 +50,7 @@ services:
     build: ./services/user-service
     container_name: volt-user-service
     ports:
-      - "8084:8084"
+      - "8086:8086"
     depends_on:
       config-server:
         condition: service_healthy
