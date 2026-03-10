@@ -1,0 +1,308 @@
+{
+  "info": {
+    "name": "User Service - Complete API Testing",
+    "description": "Collection pour tester tous les endpoints du User Service sur le port 8084",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "👥 User Management",
+      "item": [
+        {
+          "name": "GET - Tous les utilisateurs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "POST - Créer un nouvel utilisateur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser1\",\n  \"email\": \"testuser1@example.com\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"password\": \"Password123!\",\n  \"role\": \"PASSENGER\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "GET - Utilisateur par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/{id}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "{id}"]
+            }
+          }
+        },
+        {
+          "name": "GET - Utilisateur par username",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/username/testuser1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "username", "testuser1"]
+            }
+          }
+        },
+        {
+          "name": "GET - Utilisateur par email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/email/testuser1@example.com",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "email", "testuser1@example.com"]
+            }
+          }
+        },
+        {
+          "name": "GET - Utilisateurs par rôle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/role/PASSENGER",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "role", "PASSENGER"]
+            }
+          }
+        },
+        {
+          "name": "PUT - Mettre à jour un utilisateur",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Updated\",\n  \"lastName\": \"Name\",\n  \"role\": \"DRIVER\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/users/{id}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "{id}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Supprimer un utilisateur",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/{id}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "{id}"]
+            }
+          }
+        },
+        {
+          "name": "POST - Activer un utilisateur",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/{id}/activate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "{id}", "activate"]
+            }
+          }
+        },
+        {
+          "name": "POST - Désactiver un utilisateur",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/{id}/deactivate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "{id}", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "GET - Vérifier si username existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/exists/username/testuser1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "exists", "username", "testuser1"]
+            }
+          }
+        },
+        {
+          "name": "GET - Vérifier si email existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/users/exists/email/testuser1@example.com",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users", "exists", "email", "testuser1@example.com"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏥 Health Checks",
+      "item": [
+        {
+          "name": "GET - Health Check User Service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "GET - Info User Service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/actuator/info",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["actuator", "info"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📝 Test Data Examples",
+      "item": [
+        {
+          "name": "POST - Créer Passager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"passenger_test\",\n  \"email\": \"passenger@test.com\",\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Passager\",\n  \"password\": \"SecurePass123!\",\n  \"role\": \"PASSENGER\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "POST - Créer Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"driver_test\",\n  \"email\": \"driver@test.com\",\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Driver\",\n  \"password\": \"SecurePass123!\",\n  \"role\": \"DRIVER\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "POST - Créer Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin_test\",\n  \"email\": \"admin@test.com\",\n  \"firstName\": \"Admin\",\n  \"lastName\": \"System\",\n  \"password\": \"SecurePass123!\",\n  \"role\": \"ADMIN\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "users"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
