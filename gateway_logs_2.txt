@@ -1,0 +1,50 @@
+﻿volt-gateway  | 	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+volt-gateway  | 	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+volt-gateway  | 	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+volt-gateway  | 	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+volt-gateway  | 	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+volt-gateway  | 	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+volt-gateway  | 	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+volt-gateway  | 	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+volt-gateway  | 	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+volt-gateway  | 	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+volt-gateway  | 	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+volt-gateway  | 	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+volt-gateway  | 	... 23 more
+volt-gateway  | 
+volt-gateway  | 2026-03-10T11:16:32.545Z  WARN 1 --- [gateway] [freshExecutor-0] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on GET request for "http://eureka-server:8761/eureka/apps/delta": eureka-server
+volt-gateway  | 2026-03-10T11:16:32.559Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GATEWAY/ddd70fb9d6f6:gateway:8080 - was unable to refresh its cache! This periodic background refresh will be retried in 30 seconds. status = Cannot execute request on any known server stacktrace = com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+volt-gateway  | 	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+volt-gateway  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-gateway  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+volt-gateway  | 	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+volt-gateway  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-gateway  | 	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1079)
+volt-gateway  | 	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:960)
+volt-gateway  | 	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1475)
+volt-gateway  | 	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1442)
+volt-gateway  | 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+volt-gateway  | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+volt-gateway  | 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+volt-gateway  | 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+volt-gateway  | 	at java.base/java.lang.Thread.run(Unknown Source)
+volt-gateway  | 
+volt-gateway  | 2026-03-10T11:16:54.791Z  INFO 1 --- [gateway] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-gateway  | 2026-03-10T11:17:01.863Z  INFO 1 --- [gateway] [tbeatExecutor-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GATEWAY/ddd70fb9d6f6:gateway:8080 - Re-registering apps/GATEWAY
+volt-gateway  | 2026-03-10T11:17:01.863Z  INFO 1 --- [gateway] [tbeatExecutor-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GATEWAY/ddd70fb9d6f6:gateway:8080: registering service...
+volt-gateway  | 2026-03-10T11:17:02.102Z  INFO 1 --- [gateway] [tbeatExecutor-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GATEWAY/ddd70fb9d6f6:gateway:8080 - registration status: 204
+volt-gateway  | 2026-03-10T11:17:14.307Z  WARN 1 --- [gateway] [     parallel-3] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: auth-service
+volt-gateway  | 2026-03-10T11:17:21.646Z  WARN 1 --- [gateway] [     parallel-5] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: auth-service
+volt-gateway  | 2026-03-10T11:17:28.170Z  WARN 1 --- [gateway] [     parallel-7] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: auth-service
+volt-gateway  | 2026-03-10T11:17:28.360Z  WARN 1 --- [gateway] [     parallel-1] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: auth-service
+volt-gateway  | 2026-03-10T11:17:30.666Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Application is null : false
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+volt-gateway  | 2026-03-10T11:17:30.667Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+volt-gateway  | 2026-03-10T11:17:30.676Z  INFO 1 --- [gateway] [freshExecutor-0] com.netflix.discovery.DiscoveryClient    : The response status is 200
+volt-gateway  | 2026-03-10T11:21:42.595Z  INFO 1 --- [gateway] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-gateway  | 2026-03-10T11:26:30.154Z  INFO 1 --- [gateway] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-gateway  | 2026-03-10T11:31:17.621Z  INFO 1 --- [gateway] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

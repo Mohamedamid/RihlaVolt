@@ -61,8 +61,15 @@ public class RideController {
     }
 
     @PostMapping("/{id}/complete")
-    public ResponseEntity<Void> completeRide(@PathVariable Long id) {
-        rideService.completeRide(id);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<Ride> completeRide(@PathVariable Long id) {
+        Ride ride = rideService.completeRide(id);
+        return ResponseEntity.ok(ride);
+    }
+
+    @PutMapping("/{id}/seats")
+    public ResponseEntity<Ride> reduceSeats(@PathVariable Long id,
+                                            @RequestParam int requestedSeats) {
+        Ride ride = rideService.reduceAvailableSeats(id, requestedSeats);
+        return ResponseEntity.ok(ride);
     }
 }

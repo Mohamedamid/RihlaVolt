@@ -1,13 +1,9 @@
 package com.rihlavolt.rideservice.service;
 
-import com.rihlavolt.rideservice.dto.BookingCreatedEvent;
-import com.rihlavolt.rideservice.dto.RideCompletedEvent;
 import com.rihlavolt.rideservice.model.Ride;
 import com.rihlavolt.rideservice.repository.RideRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +16,6 @@ import java.util.List;
 public class RideService {
 
     private final RideRepository rideRepository;
-    private final KafkaTemplate<String, Object> kafkaTemplate;
 
     @Transactional
     public Ride createRide(Ride ride) {
@@ -45,29 +40,22 @@ public class RideService {
     }
 
     @Transactional
-    public void completeRide(Long rideId) {
+    public Ride completeRide(Long rideId) {
         Ride ride = getRideById(rideId);
         log.info("Completing ride {} for driver {}", rideId, ride.getDriverId());
-
-        RideCompletedEvent event = new RideCompletedEvent(rideId, ride.getDriverId());
-        kafkaTemplate.send("ride-completed-event", event);
+        // Mark ride as completed (can add a status field later)
+        return ride;
     }
 
-    @KafkaListener(topics = "booking-created-event", groupId = "ride-service-group")
     @Transactional
-    public void handleBookingCreatedEvent(BookingCreatedEvent event) {
-        log.info("Received booking-created-event for ride ID: {}", event.getRideId());
-
-        Ride ride = getRideById(event.getRideId());
-        if (ride.getAvailableSeats() >= event.getRequestedSeats()) {
-            ride.setAvailableSeats(ride.getAvailableSeats() - event.getRequestedSeats());
+    public Ride reduceAvailableSeats(Long rideId, int requestedSeats) {
+        Ride ride = getRideById(rideId);
+        if (ride.getAvailableSeats() >= requestedSeats) {
+            ride.setAvailableSeats(ride.getAvailableSeats() - requestedSeats);
             rideRepository.save(ride);
-            log.info("Successfully reduced available seats for ride {}. Remaining seats: {}", ride.getId(),
-                    ride.getAvailableSeats());
-        } else {
-            log.error("Insufficient seats for ride {} when handling booking event {}", ride.getId(),
-                    event.getBookingId());
-            // In a real scenario, publish a booking-failed-event to compensate
+            log.info("Reduced available seats for ride {}. Remaining seats: {}", ride.getId(), ride.getAvailableSeats());
+            return ride;
         }
+        throw new RuntimeException("Insufficient seats for ride " + rideId);
     }
 }

@@ -1,0 +1,10 @@
+com\rihlavolt\authservice\controller\GlobalExceptionHandler.class
+com\rihlavolt\authservice\dto\RegisterResponse.class
+com\rihlavolt\authservice\dto\TokenResponse.class
+com\rihlavolt\authservice\controller\AuthController.class
+com\rihlavolt\authservice\config\WebClientConfig.class
+com\rihlavolt\authservice\dto\RegisterRequest.class
+com\rihlavolt\authservice\service\AuthService.class
+com\rihlavolt\authservice\AuthServiceApplication.class
+com\rihlavolt\authservice\dto\LoginRequest.class
+com\rihlavolt\authservice\dto\UpdateUserRequest.class

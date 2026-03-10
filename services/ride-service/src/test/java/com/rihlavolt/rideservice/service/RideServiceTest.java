@@ -1,6 +1,5 @@
 package com.rihlavolt.rideservice.service;
 
-import com.rihlavolt.rideservice.dto.BookingCreatedEvent;
 import com.rihlavolt.rideservice.model.Ride;
 import com.rihlavolt.rideservice.repository.RideRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,14 +8,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.kafka.core.KafkaTemplate;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -24,9 +22,6 @@ class RideServiceTest {
 
     @Mock
     private RideRepository rideRepository;
-
-    @Mock
-    private KafkaTemplate<String, Object> kafkaTemplate;
 
     @InjectMocks
     private RideService rideService;
@@ -54,22 +49,29 @@ class RideServiceTest {
     }
 
     @Test
-    void testHandleBookingCreatedEvent_success() {
+    void testReduceAvailableSeats_success() {
         when(rideRepository.findById(1L)).thenReturn(Optional.of(testRide));
-        BookingCreatedEvent event = new BookingCreatedEvent(100L, 1L, 2);
+        when(rideRepository.save(any(Ride.class))).thenReturn(testRide);
 
-        rideService.handleBookingCreatedEvent(event);
+        Ride result = rideService.reduceAvailableSeats(1L, 2);
 
-        assertEquals(1, testRide.getAvailableSeats());
+        assertEquals(1, result.getAvailableSeats());
         verify(rideRepository, times(1)).save(testRide);
+    }
+
+    @Test
+    void testReduceAvailableSeats_insufficientSeats() {
+        when(rideRepository.findById(1L)).thenReturn(Optional.of(testRide));
+
+        assertThrows(RuntimeException.class, () -> rideService.reduceAvailableSeats(1L, 5));
     }
 
     @Test
     void testCompleteRide() {
         when(rideRepository.findById(1L)).thenReturn(Optional.of(testRide));
 
-        rideService.completeRide(1L);
+        Ride result = rideService.completeRide(1L);
 
-        verify(kafkaTemplate, times(1)).send(eq("ride-completed-event"), any());
+        assertEquals("driver-1", result.getDriverId());
     }
 }

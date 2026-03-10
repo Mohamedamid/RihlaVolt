@@ -29,8 +29,8 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/rides/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/rides").hasRole("Conducteur")
-                        .requestMatchers(HttpMethod.POST, "/api/rides/{id}/complete").hasRole("Conducteur")
+                        .requestMatchers(HttpMethod.POST, "/api/rides").hasRole("DRIVER")
+                        .requestMatchers(HttpMethod.POST, "/api/rides/{id}/complete").hasRole("DRIVER")
                         .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter())));

@@ -1,0 +1,100 @@
+﻿volt-ride-service  | 	Database version: 15.15
+volt-ride-service  | 	Default catalog/schema: rihlavolt_db/public
+volt-ride-service  | 	Autocommit mode: undefined/unknown
+volt-ride-service  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+volt-ride-service  | 	JDBC fetch size: none
+volt-ride-service  | 	Pool: DataSourceConnectionProvider
+volt-ride-service  | 	Minimum pool size: undefined/unknown
+volt-ride-service  | 	Maximum pool size: undefined/unknown
+volt-ride-service  | 2026-03-10T11:07:17.411Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+volt-ride-service  | 2026-03-10T11:07:17.703Z  INFO 1 --- [ride-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+volt-ride-service  | 2026-03-10T11:07:18.510Z  INFO 1 --- [ride-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+volt-ride-service  | 2026-03-10T11:07:19.188Z  WARN 1 --- [ride-service] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'rideController' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/rihlavolt/rideservice/controller/RideController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'rideService' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/rihlavolt/rideservice/service/RideService.class]: Unsatisfied dependency expressed through constructor parameter 1: No qualifying bean of type 'org.springframework.kafka.core.KafkaTemplate<java.lang.String, java.lang.Object>' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+volt-ride-service  | 2026-03-10T11:07:19.191Z  INFO 1 --- [ride-service] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+volt-ride-service  | 2026-03-10T11:07:19.206Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+volt-ride-service  | 2026-03-10T11:07:19.216Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+volt-ride-service  | 2026-03-10T11:07:19.225Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+volt-ride-service  | 2026-03-10T11:07:19.265Z  INFO 1 --- [ride-service] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+volt-ride-service  | 
+volt-ride-service  | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+volt-ride-service  | 2026-03-10T11:07:19.339Z ERROR 1 --- [ride-service] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+volt-ride-service  | 
+volt-ride-service  | ***************************
+volt-ride-service  | APPLICATION FAILED TO START
+volt-ride-service  | ***************************
+volt-ride-service  | 
+volt-ride-service  | Description:
+volt-ride-service  | 
+volt-ride-service  | Parameter 1 of constructor in com.rihlavolt.rideservice.service.RideService required a bean of type 'org.springframework.kafka.core.KafkaTemplate' that could not be found.
+volt-ride-service  | 
+volt-ride-service  | 
+volt-ride-service  | Action:
+volt-ride-service  | 
+volt-ride-service  | Consider defining a bean of type 'org.springframework.kafka.core.KafkaTemplate' in your configuration.
+volt-ride-service  | 
+volt-ride-service  | 
+volt-ride-service  |   .   ____          _            __ _ _
+volt-ride-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+volt-ride-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+volt-ride-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+volt-ride-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+volt-ride-service  |  =========|_|==============|___/=/_/_/_/
+volt-ride-service  | 
+volt-ride-service  |  :: Spring Boot ::                (v4.0.3)
+volt-ride-service  | 
+volt-ride-service  | 2026-03-10T11:07:25.612Z  INFO 1 --- [ride-service] [           main] c.r.rideservice.RideServiceApplication   : Starting RideServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 1 (/app/app.jar started by root in /app)
+volt-ride-service  | 2026-03-10T11:07:25.638Z  INFO 1 --- [ride-service] [           main] c.r.rideservice.RideServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+volt-ride-service  | 2026-03-10T11:07:25.803Z  INFO 1 --- [ride-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-server:8888
+volt-ride-service  | 2026-03-10T11:07:25.803Z  INFO 1 --- [ride-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=ride-service, profiles=[default], label=null, version=null, state=null
+volt-ride-service  | 2026-03-10T11:07:30.261Z  INFO 1 --- [ride-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+volt-ride-service  | 2026-03-10T11:07:31.008Z  INFO 1 --- [ride-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 708 ms. Found 1 JPA repository interface.
+volt-ride-service  | 2026-03-10T11:07:34.045Z  INFO 1 --- [ride-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=a0a47654-a035-317f-8180-747db94f2449
+volt-ride-service  | 2026-03-10T11:07:37.211Z  INFO 1 --- [ride-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+volt-ride-service  | 2026-03-10T11:07:37.240Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+volt-ride-service  | 2026-03-10T11:07:37.241Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.18]
+volt-ride-service  | 2026-03-10T11:07:37.335Z  INFO 1 --- [ride-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 11521 ms
+volt-ride-service  | 2026-03-10T11:07:39.425Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+volt-ride-service  | 2026-03-10T11:07:39.823Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.4.Final
+volt-ride-service  | 2026-03-10T11:07:41.551Z  INFO 1 --- [ride-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+volt-ride-service  | 2026-03-10T11:07:41.620Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+volt-ride-service  | 2026-03-10T11:07:41.994Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@55b5ce0f
+volt-ride-service  | 2026-03-10T11:07:41.997Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+volt-ride-service  | 2026-03-10T11:07:42.067Z  WARN 1 --- [ride-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+volt-ride-service  | 2026-03-10T11:07:42.119Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+volt-ride-service  | 	Database JDBC URL [jdbc:postgresql://postgres:5432/rihlavolt_db?currentSchema=public]
+volt-ride-service  | 	Database driver: PostgreSQL JDBC Driver
+volt-ride-service  | 	Database dialect: PostgreSQLDialect
+volt-ride-service  | 	Database version: 15.15
+volt-ride-service  | 	Default catalog/schema: rihlavolt_db/public
+volt-ride-service  | 	Autocommit mode: undefined/unknown
+volt-ride-service  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+volt-ride-service  | 	JDBC fetch size: none
+volt-ride-service  | 	Pool: DataSourceConnectionProvider
+volt-ride-service  | 	Minimum pool size: undefined/unknown
+volt-ride-service  | 	Maximum pool size: undefined/unknown
+volt-ride-service  | 2026-03-10T11:07:44.698Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+volt-ride-service  | 2026-03-10T11:07:44.784Z  INFO 1 --- [ride-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+volt-ride-service  | 2026-03-10T11:07:45.161Z  INFO 1 --- [ride-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+volt-ride-service  | 2026-03-10T11:07:45.648Z  WARN 1 --- [ride-service] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'rideController' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/rihlavolt/rideservice/controller/RideController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'rideService' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/rihlavolt/rideservice/service/RideService.class]: Unsatisfied dependency expressed through constructor parameter 1: No qualifying bean of type 'org.springframework.kafka.core.KafkaTemplate<java.lang.String, java.lang.Object>' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+volt-ride-service  | 2026-03-10T11:07:45.649Z  INFO 1 --- [ride-service] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+volt-ride-service  | 2026-03-10T11:07:45.659Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+volt-ride-service  | 2026-03-10T11:07:45.673Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+volt-ride-service  | 2026-03-10T11:07:45.679Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+volt-ride-service  | 2026-03-10T11:07:45.716Z  INFO 1 --- [ride-service] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+volt-ride-service  | 
+volt-ride-service  | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+volt-ride-service  | 2026-03-10T11:07:45.763Z ERROR 1 --- [ride-service] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+volt-ride-service  | 
+volt-ride-service  | ***************************
+volt-ride-service  | APPLICATION FAILED TO START
+volt-ride-service  | ***************************
+volt-ride-service  | 
+volt-ride-service  | Description:
+volt-ride-service  | 
+volt-ride-service  | Parameter 1 of constructor in com.rihlavolt.rideservice.service.RideService required a bean of type 'org.springframework.kafka.core.KafkaTemplate' that could not be found.
+volt-ride-service  | 
+volt-ride-service  | 
+volt-ride-service  | Action:
+volt-ride-service  | 
+volt-ride-service  | Consider defining a bean of type 'org.springframework.kafka.core.KafkaTemplate' in your configuration.
+volt-ride-service  | 
