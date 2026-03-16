@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: ride-service
+  config:
+    import: "optional:configserver:http://config-server:8888"
+
+# Fallback values if config-server is temporarily unavailable
+server:
+  port: 8082

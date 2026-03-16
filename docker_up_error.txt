@@ -1,0 +1,55 @@
+﻿docker-compose :  Container 
+volt-prometheus  Running
+Au caractère Ligne:1 : 1
++ docker-compose up 2>&1 | 
+Out-File -FilePath 
+C:\Users\Youcode\Desktop\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : 
+    NotSpecified: ( Containe  
+  r volt-prometheus  Runnin   
+ g:String) [], RemoteExcep    
+tion
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+ Container volt-postgres  
+Running
+ Container volt-zipkin  
+Running
+ Container keycloak  Running
+ Container volt-grafana  
+Running
+ Container volt-config-server 
+ Running
+ Container 
+volt-user-service-db  Running
+ Container volt-eureka-server 
+ Running
+ Container volt-auth-service  
+Running
+ Container 
+volt-booking-service  Running
+ Container volt-ride-service  
+Running
+ Container volt-gateway  
+Running
+Attaching to keycloak, volt-auth-service, volt-booking-service, volt-config-server, volt-eureka-server, volt-gateway, volt-grafana, volt-postgres, volt-prometheus, volt-ride-service, volt-user-service, volt-user-service-db, volt-zipkin
+volt-booking-service  | 2026-03-10T12:17:32.093Z  INFO 1 --- [booking-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+volt-grafana          | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=getStats t=2026-03-10T12:17:32.126786261Z level=info msg="Building index using memory"
+volt-grafana          | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=getStats t=2026-03-10T12:17:32.129222432Z level=info msg="Finished building index" elapsed=2.263483ms listRV=1773144941172002
+volt-grafana          | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=getStats t=2026-03-10T12:17:32.129351981Z level=info msg="Storing index in cache" key="{Namespace:default Group:folder.grafana.app Resource:folders}" expiration=2026-03-10T12:27:32.129307647Z
+volt-grafana          | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories size=0 reason=getStats t=2026-03-10T12:17:32.143830914Z level=info msg="Building index using memory"
+volt-grafana          | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories size=0 reason=getStats t=2026-03-10T12:17:32.146349871Z level=info msg="Finished building index" elapsed=2.392399ms listRV=1
+volt-grafana          | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories size=0 reason=getStats t=2026-03-10T12:17:32.146443812Z level=info msg="Storing index in cache" key="{Namespace:default Group:provisioning.grafana.app Resource:repositories}" expiration=2026-03-10T12:27:32.146441031Z
+volt-grafana          | logger=infra.usagestats t=2026-03-10T12:17:32.14864979Z level=info msg="Usage stats are ready to report"
+Error response from daemon: 
+ports are not available: 
+exposing port TCP 
+0.0.0.0:8085 -> 127.0.0.1:0: 
+listen tcp 0.0.0.0:8085: 
+bind: Only one usage of each 
+socket address 
+(protocol/network 
+address/port) is normally 
+permitted.

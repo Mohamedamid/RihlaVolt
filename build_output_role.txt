@@ -1,0 +1,42 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.rihlavolt:ride-service >---------------------
+[INFO] Building ride-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ ride-service ---
+[INFO] Deleting C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ride-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ ride-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug parameters release 17] to target\classes
+[INFO] /C:/Users/Youcode/Desktop/RihlaVolt/services/ride-service/src/main/java/com/rihlavolt/rideservice/config/SecurityConfig.java: C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\src\main\java\com\rihlavolt\rideservice\config\SecurityConfig.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/Youcode/Desktop/RihlaVolt/services/ride-service/src/main/java/com/rihlavolt/rideservice/config/SecurityConfig.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ride-service ---
+[INFO] skip non existing resourceDirectory C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ ride-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ride-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ ride-service ---
+[INFO] Building jar: C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\target\ride-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.3:repackage (repackage) @ ride-service ---
+[INFO] Replacing main artifact C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\target\ride-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Youcode\Desktop\RihlaVolt\services\ride-service\target\ride-service-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.277 s
+[INFO] Finished at: 2026-03-10T11:15:41Z
+[INFO] ------------------------------------------------------------------------

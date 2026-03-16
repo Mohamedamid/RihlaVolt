@@ -1,0 +1,100 @@
+﻿volt-booking-service  | 	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:926)
+volt-booking-service  | 	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:906)
+volt-booking-service  | 	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:841)
+volt-booking-service  | 	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:702)
+volt-booking-service  | 	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getApplicationsInternal(RestTemplateEurekaHttpClient.java:174)
+volt-booking-service  | 	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getDelta(RestTemplateEurekaHttpClient.java:186)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1080)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:963)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1473)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1441)
+volt-booking-service  | 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+volt-booking-service  | 	at java.base/java.lang.Thread.run(Unknown Source)
+volt-booking-service  | Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://eureka-server:8761 [eureka-server/172.19.0.8] failed: Connection refused
+volt-booking-service  | 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+volt-booking-service  | 	at java.base/sun.nio.ch.Net.pollConnectNow(Unknown Source)
+volt-booking-service  | 	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(Unknown Source)
+volt-booking-service  | 	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+volt-booking-service  | 	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+volt-booking-service  | 	at java.base/java.net.Socket.connect(Unknown Source)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:216)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:490)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:174)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:144)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:150)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:110)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:174)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+volt-booking-service  | 	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+volt-booking-service  | 	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+volt-booking-service  | 	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:99)
+volt-booking-service  | 	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:71)
+volt-booking-service  | 	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:81)
+volt-booking-service  | 	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:117)
+volt-booking-service  | 	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$3(RestTemplateTransportClientFactory.java:141)
+volt-booking-service  | 	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+volt-booking-service  | 	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+volt-booking-service  | 	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+volt-booking-service  | 	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:81)
+volt-booking-service  | 	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:900)
+volt-booking-service  | 	... 23 more
+volt-booking-service  | 
+volt-booking-service  | 2026-03-10T11:16:40.662Z  WARN 1 --- [booking-service] [reshExecutor-%d] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on GET request for "http://eureka-server:8761/eureka/apps/delta": Connect to http://eureka-server:8761 [eureka-server/172.19.0.8] failed: Connection refused
+volt-booking-service  | 2026-03-10T11:16:40.662Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/003acafc51b3:booking-service:8084 - was unable to refresh its cache! This periodic background refresh will be retried in 30 seconds. status = Cannot execute request on any known server stacktrace = com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+volt-booking-service  | 	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1080)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:963)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1473)
+volt-booking-service  | 	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1441)
+volt-booking-service  | 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+volt-booking-service  | 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+volt-booking-service  | 	at java.base/java.lang.Thread.run(Unknown Source)
+volt-booking-service  | 
+volt-booking-service  | 2026-03-10T11:17:04.239Z  INFO 1 --- [booking-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/003acafc51b3:booking-service:8084 - Re-registering apps/BOOKING-SERVICE
+volt-booking-service  | 2026-03-10T11:17:04.240Z  INFO 1 --- [booking-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/003acafc51b3:booking-service:8084: registering service...
+volt-booking-service  | 2026-03-10T11:17:04.272Z  INFO 1 --- [booking-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/003acafc51b3:booking-service:8084 - registration status: 204
+volt-booking-service  | 2026-03-10T11:17:27.992Z  INFO 1 --- [booking-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-booking-service  | 2026-03-10T11:17:38.310Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+volt-booking-service  | 2026-03-10T11:17:38.310Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+volt-booking-service  | 2026-03-10T11:17:38.310Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+volt-booking-service  | 2026-03-10T11:17:38.311Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+volt-booking-service  | 2026-03-10T11:17:38.311Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+volt-booking-service  | 2026-03-10T11:17:38.311Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+volt-booking-service  | 2026-03-10T11:17:38.311Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+volt-booking-service  | 2026-03-10T11:17:38.325Z  INFO 1 --- [booking-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+volt-booking-service  | 2026-03-10T11:22:07.516Z  INFO 1 --- [booking-service] [nio-8084-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+volt-booking-service  | 2026-03-10T11:22:07.518Z  INFO 1 --- [booking-service] [nio-8084-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+volt-booking-service  | 2026-03-10T11:22:07.535Z  INFO 1 --- [booking-service] [nio-8084-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 17 ms
+volt-booking-service  | 2026-03-10T11:22:08.143Z  INFO 1 --- [booking-service] [nio-8084-exec-1] c.r.b.services.BookingService            : Checking ride availability for rideId: 1
+volt-booking-service  | 2026-03-10T11:22:08.217Z  INFO 1 --- [booking-service] [nio-8084-exec-1] c.r.b.services.BookingService            : Ride found! Saving booking...
+volt-booking-service  | 2026-03-10T11:22:08.405Z DEBUG 1 --- [booking-service] [nio-8084-exec-1] org.hibernate.SQL                        : insert into bookings (passenger_id,ride_id,status) values (?,?,?)
+volt-booking-service  | 2026-03-10T11:22:15.775Z  INFO 1 --- [booking-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-booking-service  | 2026-03-10T11:27:02.703Z  INFO 1 --- [booking-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-booking-service  | 2026-03-10T11:31:50.738Z  INFO 1 --- [booking-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

@@ -1,0 +1,71 @@
+﻿volt-ride-service  | 
+volt-ride-service  |   .   ____          _            __ _ _
+volt-ride-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+volt-ride-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+volt-ride-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+volt-ride-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+volt-ride-service  |  =========|_|==============|___/=/_/_/_/
+volt-ride-service  | 
+volt-ride-service  |  :: Spring Boot ::                (v4.0.3)
+volt-ride-service  | 
+volt-ride-service  | 2026-03-10T11:11:12.195Z  INFO 1 --- [ride-service] [           main] c.r.rideservice.RideServiceApplication   : Starting RideServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 1 (/app/app.jar started by root in /app)
+volt-ride-service  | 2026-03-10T11:11:12.204Z  INFO 1 --- [ride-service] [           main] c.r.rideservice.RideServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+volt-ride-service  | 2026-03-10T11:11:12.442Z  INFO 1 --- [ride-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-server:8888
+volt-ride-service  | 2026-03-10T11:11:12.442Z  INFO 1 --- [ride-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=ride-service, profiles=[default], label=null, version=null, state=null
+volt-ride-service  | 2026-03-10T11:11:13.710Z  INFO 1 --- [ride-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+volt-ride-service  | 2026-03-10T11:11:13.942Z  INFO 1 --- [ride-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 215 ms. Found 1 JPA repository interface.
+volt-ride-service  | 2026-03-10T11:11:14.914Z  INFO 1 --- [ride-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=a0a47654-a035-317f-8180-747db94f2449
+volt-ride-service  | 2026-03-10T11:11:16.313Z  INFO 1 --- [ride-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+volt-ride-service  | 2026-03-10T11:11:16.334Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+volt-ride-service  | 2026-03-10T11:11:16.334Z  INFO 1 --- [ride-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.18]
+volt-ride-service  | 2026-03-10T11:11:16.381Z  INFO 1 --- [ride-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3923 ms
+volt-ride-service  | 2026-03-10T11:11:17.264Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+volt-ride-service  | 2026-03-10T11:11:17.338Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.4.Final
+volt-ride-service  | 2026-03-10T11:11:18.246Z  INFO 1 --- [ride-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+volt-ride-service  | 2026-03-10T11:11:18.300Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+volt-ride-service  | 2026-03-10T11:11:18.628Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4a5eb613
+volt-ride-service  | 2026-03-10T11:11:18.632Z  INFO 1 --- [ride-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+volt-ride-service  | 2026-03-10T11:11:18.692Z  WARN 1 --- [ride-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+volt-ride-service  | 2026-03-10T11:11:18.726Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+volt-ride-service  | 	Database JDBC URL [jdbc:postgresql://postgres:5432/rihlavolt_db?currentSchema=public]
+volt-ride-service  | 	Database driver: PostgreSQL JDBC Driver
+volt-ride-service  | 	Database dialect: PostgreSQLDialect
+volt-ride-service  | 	Database version: 15.15
+volt-ride-service  | 	Default catalog/schema: rihlavolt_db/public
+volt-ride-service  | 	Autocommit mode: undefined/unknown
+volt-ride-service  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+volt-ride-service  | 	JDBC fetch size: none
+volt-ride-service  | 	Pool: DataSourceConnectionProvider
+volt-ride-service  | 	Minimum pool size: undefined/unknown
+volt-ride-service  | 	Maximum pool size: undefined/unknown
+volt-ride-service  | 2026-03-10T11:11:20.234Z  INFO 1 --- [ride-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+volt-ride-service  | 2026-03-10T11:11:20.305Z  INFO 1 --- [ride-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+volt-ride-service  | 2026-03-10T11:11:20.536Z  INFO 1 --- [ride-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+volt-ride-service  | 2026-03-10T11:11:21.416Z  WARN 1 --- [ride-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+volt-ride-service  | 2026-03-10T11:11:26.422Z  INFO 1 --- [ride-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+volt-ride-service  | 2026-03-10T11:11:26.730Z  WARN 1 --- [ride-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+volt-ride-service  | 2026-03-10T11:11:26.855Z  INFO 1 --- [ride-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 26 endpoints beneath base path '/actuator'
+volt-ride-service  | 2026-03-10T11:11:27.035Z  INFO 1 --- [ride-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+volt-ride-service  | 2026-03-10T11:11:27.088Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+volt-ride-service  | 2026-03-10T11:11:27.097Z  INFO 1 --- [ride-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+volt-ride-service  | 2026-03-10T11:11:27.115Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+volt-ride-service  | 2026-03-10T11:11:27.115Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+volt-ride-service  | 2026-03-10T11:11:27.115Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+volt-ride-service  | 2026-03-10T11:11:27.116Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+volt-ride-service  | 2026-03-10T11:11:27.116Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+volt-ride-service  | 2026-03-10T11:11:27.116Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+volt-ride-service  | 2026-03-10T11:11:27.116Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+volt-ride-service  | 2026-03-10T11:11:28.101Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+volt-ride-service  | 2026-03-10T11:11:28.104Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+volt-ride-service  | 2026-03-10T11:11:28.110Z  INFO 1 --- [ride-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+volt-ride-service  | 2026-03-10T11:11:28.114Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1773141088113 with initial instances count: 0
+volt-ride-service  | 2026-03-10T11:11:28.134Z  INFO 1 --- [ride-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application RIDE-SERVICE with eureka with status UP
+volt-ride-service  | 2026-03-10T11:11:28.135Z  INFO 1 --- [ride-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1773141088135, current=UP, previous=STARTING]
+volt-ride-service  | 2026-03-10T11:11:28.138Z  INFO 1 --- [ride-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_RIDE-SERVICE/59483cae7cc2:ride-service:8082: registering service...
+volt-ride-service  | 2026-03-10T11:11:28.209Z  INFO 1 --- [ride-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+volt-ride-service  | 2026-03-10T11:11:28.212Z  INFO 1 --- [ride-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+volt-ride-service  | 2026-03-10T11:11:28.245Z  INFO 1 --- [ride-service] [           main] c.r.rideservice.RideServiceApplication   : Started RideServiceApplication in 19.146 seconds (process running for 21.946)
+volt-ride-service  | 2026-03-10T11:11:28.266Z  INFO 1 --- [ride-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_RIDE-SERVICE/59483cae7cc2:ride-service:8082 - registration status: 204
+volt-ride-service  | 2026-03-10T11:11:39.440Z  INFO 1 --- [ride-service] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+volt-ride-service  | 2026-03-10T11:11:39.441Z  INFO 1 --- [ride-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+volt-ride-service  | 2026-03-10T11:11:39.485Z  INFO 1 --- [ride-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 38 ms
